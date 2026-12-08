@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relaysurface"
+version = "1.0.0"
+description = "Map where a captured or coerced NTLM authentication can be relayed: SMB without required signing, DC LDAP without signing, LDAPS without channel binding, and HTTP(S) endpoints that accept NTLM — AD CS Web Enrollment, Exchange, SharePoint, SSRS."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "ntlm-relay", "smb-signing", "ldap-signing", "esc8", "epa"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/RelaySurface"
+Issues = "https://github.com/BegdeBekir/RelaySurface/issues"
+
+[project.scripts]
+relaysurface = "relaysurface.cli:main"
+
+[tool.setuptools]
+packages = ["relaysurface"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
