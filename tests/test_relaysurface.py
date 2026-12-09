@@ -6,7 +6,7 @@ from relaysurface import cli
 
 def args(**kw):
     a = argparse.Namespace(user=None, password=None, domain="", hashes=None, smb_port=445, timeout=1, http_ports=[80, 443], tls_ports=[],
-                           no_smb=False, no_ldap=False, no_http=False)
+                           no_smb=False, no_ldap=False, no_http=False, no_epa=False, mssql_ports=[1433], no_mssql=True)
     a.__dict__.update(kw)
     return a
 
