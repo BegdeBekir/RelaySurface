@@ -4,6 +4,10 @@
 
 **Map where a captured or coerced NTLM authentication can be relayed: SMB without required signing, DC LDAP without signing, LDAPS without channel binding, and HTTP(S) endpoints that accept NTLM — AD CS Web Enrollment, Exchange, SharePoint, SSRS.**
 
+![RelaySurface — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 With -u, every HTTPS endpoint that offers NTLM gets two logins with that account: one without channel bindings
 and one with the tls-server-end-point binding of its certificate. Accepted without them means Extended Protection is
 off (a real relay target); rejected without and accepted with means it is Required. Only a GET of the same path is

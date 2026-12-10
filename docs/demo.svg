@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="845" height="438" viewBox="0 0 845 438" role="img" aria-label="relaysurface — network lab (Samba AD + services)">
+<rect width="845" height="438" rx="10" fill="#0d1117"/>
+<rect width="845" height="30" rx="10" fill="#161b22"/><rect y="20" width="845" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="422" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">relaysurface — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">relaysurface --from scan.json -u auditor -p '***' -d lab.local</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">HOST         SERVICE  PORT  RELAY TARGET  DETAIL</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">-----------  -------  ----  ------------  ------------------------------------------------------------</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">10.77.0.10   SMB      445   no            signing required (SMB 2.0.2/2.1/3.0/3.0.2/3.1.1)</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">10.77.0.10   LDAP     389   yes           DC dc01.lab.local: signing not required (unsigned NTLM bind…</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">10.77.0.10   LDAPS    636   yes           channel binding not required (NTLM bind over LDAPS without …</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">10.77.0.20   SMB      445   yes           signing not required (SMB 2.0.2/2.1/3.0/3.0.2/3.1.1)</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">10.77.0.20   HTTP     80    yes           NTLM on http://10.77.0.20:80/ (web site root)</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">10.77.0.20   MSSQL    1433  check EPA     SQL Server 2012 (11.0.2100), encryption not supported; Wind…</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">10.77.0.21   SMB      445   no            signing required (SMB 3.1.1)</tspan></text>
+<text x="20" y="251"><tspan fill="#c9d1d9">10.77.0.100  HTTP     80    yes           NTLM on http://10.77.0.100:80/certsrv/ (AD CS Web Enrollmen…</tspan></text>
+<text x="20" y="287"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET           FINDING</tspan></text>
+<text x="20" y="305"><tspan fill="#484f58">--------  ---------------  ---------------------------------------------------------------</tspan></text>
+<text x="20" y="323"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389   NTLM can be relayed to LDAP on DC dc01.lab.local</tspan></text>
+<text x="20" y="341"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.100:80   HTTP endpoints accept NTLM without TLS</tspan></text>
+<text x="20" y="359"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.10:636   NTLM can be relayed to LDAPS on DC dc01.lab.local</tspan></text>
+<text x="20" y="377"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.20:80    HTTP endpoints accept NTLM without TLS</tspan></text>
+<text x="20" y="395"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.20:445   SMB signing not required</tspan></text>
+<text x="20" y="413"><tspan fill="#5dade2" font-weight="bold">LOW</tspan><tspan fill="#c9d1d9">       10.77.0.20:1433  SQL Server is an NTLM relay target (verify Extended Protection)</tspan></text>
+</g>
+</svg>
